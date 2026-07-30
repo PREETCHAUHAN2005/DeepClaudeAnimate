@@ -68,6 +68,19 @@ creation on Windows needs Developer Mode or elevation.
 come from the owner reading their own copy.
 **Status:** `[VERIFY — owner]`.
 
+### OQ-7 — Should evaluation telemetry be a MUST?
+
+**Question:** Promote E2 (per-arm wall-clock timing) and E3 (per-concept slider and
+scrub counts) from the §6 SHOULD bullet to **MUST-14** in `docs/03-scope-v1.md`?
+**Blocks:** nothing now. Blocks the Phase 2 gate if unresolved before v1 ships.
+**Argument for:** identical to the one that made E1 into MUST-13. §8.2 measure 3 decides
+row 2 of the decision rule — the branch that deletes the whole interactivity layer. A
+measure that decides a branch that large is not a SHOULD. Neither can be retrofitted:
+the data exists only while the learning sessions are running.
+**Argument against:** a second scope increase on the same day, on a doc still marked
+DRAFT. Telemetry is cheap but not free, and v1 is already 13 MUSTs.
+**Status:** raised 2026-07-31, proposed in `docs/03-scope-v1.md` §8.7, not applied.
+
 ---
 
 ## Resolved

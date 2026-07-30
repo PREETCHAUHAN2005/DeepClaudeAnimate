@@ -162,6 +162,11 @@ Recall-only cards would measure memorisation and tell us nothing about the thesi
 | MUST-10 | Concept path, 5–8 nodes | Rendered, ordered, navigable. |
 | MUST-11 | WCAG 2.1 AA on the review loop | Keyboard-operable, visible focus, non-colour-only state. Animation respects `prefers-reduced-motion`. |
 | MUST-12 | Typecheck, lint, tests, production build all clean | CI-green equivalent locally. |
+| MUST-13 | **Animations-off mode** (Arm B) | The full read → cards → review loop runs with the animation layer disabled. Content, card count, card types, and scheduling are identical to Arm A; the **only** difference is the absence of animations. Toggle is per-concept-path and persists in the evaluation export. |
+
+MUST-13 exists solely to make the Phase 2 gate runnable (§8.6 E1). Arm B is *the same
+app minus one variable*, not "read the section offline" — otherwise the comparison
+measures the app, not the animation, and the gate answers a question nobody asked.
 
 ### SHOULD
 
@@ -209,7 +214,7 @@ Phase 1, after Phase 0 completes. Roughly three weeks at 10–15 h/week.
 | 1.4 | Slider + scrubber + predict-then-reveal | MUST-4, MUST-5 |
 | 1.5 | A2, A3 fixtures — **the DSL generalisation test** | MUST-3 |
 | 1.6 | Next.js app shell, private paste flow, IndexedDB | MUST-6 |
-| 1.7 | Concept path + 20 cards + scheduler + review UI | MUST-8, MUST-10 |
+| 1.7 | Concept path + 20 cards + scheduler + review UI + **animations-off mode** | MUST-8, MUST-10, MUST-13 |
 | 1.8 | Telemetry + source-free export | MUST-9 |
 | 1.9 | A11y pass, perf trace, full verification | MUST-11, MUST-12 |
 
@@ -370,16 +375,35 @@ Derived requirements. Without these the protocol cannot execute at all.
 
 | | Requirement | Serves |
 |---|---|---|
-| **E1** | An **animations-off mode** — the full card and review loop with the animation layer disabled. Arm B is not "read the book offline"; it is the same app minus one variable. | P8, P10 |
+| **E1** | An **animations-off mode** — the full card and review loop with the animation layer disabled. Arm B is not "read the book offline"; it is the same app minus one variable. → **MUST-13** | P8, P10 |
 | **E2** | Per-arm wall-clock timing, persisted | P9 |
 | **E3** | Slider-drag and scrub counts, per concept, persisted and exported | P11, measure 3 |
 | **E4** | Source-free export containing all three measures | P17, MUST-9 |
 
-> `[SCOPE — needs owner decision]` **E1 is not currently in the §6 MUST list and should
-> probably be MUST-13.** It is small — a flag through the concept view — but the entire
-> Phase 2 gate is unrunnable without it, and discovering that after v1 ships would mean
-> retrofitting under time pressure. E2–E4 are already covered by MUST-9 and the SHOULD
-> telemetry item; E1 is the genuine gap.
+> `[RESOLVED 2026-07-31 — owner]` **E1 is now MUST-13** in §6. The Phase 2 gate is
+> unrunnable without it, and retrofitting it after v1 ships would mean building the
+> control arm under time pressure, at exactly the moment when cutting corners is most
+> tempting and least visible.
+>
+> `[OPEN — see §8.7]` E2 and E3 are still carried by a SHOULD. The gate depends on both.
+
+### 8.7 Unresolved: E2 and E3 sit in SHOULD, but the gate needs them
+
+Promoting E1 to MUST-13 exposes an inconsistency rather than removing one.
+
+E2 (per-arm timing) and E3 (slider and scrub counts) are currently carried by a single
+SHOULD bullet in §6. But §8.2 measure 3 is what decides **row 2 of the decision rule** —
+the branch that deletes the entire interactivity layer and is plausibly the most
+valuable outcome the gate can produce. A measure that decides a branch that large is not
+a SHOULD.
+
+The same argument that made E1 a MUST applies to E2 and E3 unchanged: the gate cannot
+run without them, and they cannot be retrofitted after the learning sessions have
+happened, because the data they capture only exists while the sessions are running.
+
+**Proposed:** promote to **MUST-14** — per-arm wall-clock timing plus per-concept
+interaction counts, persisted and included in the MUST-9 export.
+`[OPEN — OQ-7]` Not applied; awaiting the owner, since it is a second scope increase.
 
 > `[OPEN — OQ-3]` The owner has not yet stated whether they would honour a "stop"
 > outcome. If the honest answer is "I would keep building regardless," this section is
@@ -420,7 +444,7 @@ This document is DRAFT. Expected changes:
 
 ## 11. Definition of done — v1
 
-- [ ] All twelve `MUST-*` acceptance criteria met
+- [ ] All thirteen `MUST-*` acceptance criteria met
 - [ ] Typecheck, lint, tests, production build clean
 - [ ] Production dependency audit clean
 - [ ] The full journey in §5, steps 1–8, completes in a real browser
