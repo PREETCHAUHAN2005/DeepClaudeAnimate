@@ -247,7 +247,66 @@ Two comparable Ch. 2 sections, one per arm. Both arms get spacing, because spaci
 the part the evidence supports. The delta between arms **is** the animation effect —
 the thing this project is a bet on.
 
-### Measures
+### 8.1 Protocol
+
+**The protocol is the gate.** The decision rule in §8.4 is arithmetic; it is worthless
+applied to data gathered carelessly. Evaluations of this kind do not fail at the
+arithmetic — they fail at step P3.
+
+Every step below is mandatory. A skipped step invalidates the run, and an invalidated
+run must be discarded rather than interpreted.
+
+#### Day 0 — setup, before any learning
+
+| | Step | Why it is not optional |
+|---|---|---|
+| **P1** | Select two comparable Ch. 2 sections: similar length, similar difficulty, **neither a prerequisite of the other**. | If B depends on A, the arms are not independent and the comparison is meaningless. |
+| **P2** | **Coin-flip** which section receives animations. Record the result before proceeding. | Free choice means picking the more visual section for the animation arm without noticing. Self-serving assignment is the most common way a personal experiment is quietly rigged. |
+| **P3** | **Write the day-7 instrument now, before learning either section. Then seal it** — commit it and do not reopen it. Composition **per section**: 6 free-recall prompts + 6 transfer items (same idea, unseen surface form). Order the sealed document **free recall first, transfer items second** — see P15. | A test written after learning is a test of questions you already know you can answer. **This is the single step that most determines whether the gate means anything.** Transfer items are the only ones that distinguish understanding from familiarity; fixing the count now stops the instrument from being quietly reweighted later. |
+| **P4** | **Randomise** which section is studied first (second coin flip), then record it. Study them on the same day, with a break between. | Whichever is studied second benefits from warmed-up context. A single trial cannot counterbalance, but randomising costs nothing and is strictly better than choosing — recording alone still lets the choice be self-serving. |
+| **P5** | Set the null threshold (§8.3) **now**, before any data exists. In the same file, record **your predicted outcome and how confident you are**. | A threshold chosen after seeing results is not a threshold. The prediction costs thirty seconds and closes the retrospective-rationalisation route: on day 7 you cannot claim you "always suspected" an outcome the file contradicts. |
+| **P6** | **Pre-register**: commit P1–P5 and the sealed instrument to git before the first learning session. | The commit hash and timestamp are the proof that the rule predates the data. This repo is the pre-registration; use it. |
+
+#### Day 0 — learning sessions
+
+| | Step |
+|---|---|
+| **P7** | **Arm A**: read the section, work through the animations, complete 10 cards. |
+| **P8** | **Arm B**: read the section, complete 10 cards. **No animations.** |
+| **P9** | Timer runs on both, wall-clock, including reading. Reading time is part of the cost. |
+| **P10** | Card count, card types, and scheduling are **identical** across arms. The only difference permitted between A and B is the presence of animations. |
+| **P10a** | **Note-taking: either both arms or neither.** Decide at P1 and hold it. Same for re-reading a paragraph within the session, and for any external aid. | 
+| **P11** | Slider drags and scrubs are logged automatically by the app. **Never self-reported.** |
+
+P11 matters more than it looks: self-assessment of one's own engagement is unreliable,
+and this measure decides whether an entire subsystem survives (§8.4, row 2).
+
+#### Days 1–6 — the retention window
+
+| | Step |
+|---|---|
+| **P12** | Cards from both arms come due per the scheduler and are reviewed **mixed in the same sessions**. |
+| **P13** | **No re-reading either section. No re-opening the animations.** No exceptions. |
+| **P14** | If P13 is broken, record it. A broken run that is recorded is recoverable; a broken run that is concealed poisons the decision. |
+
+P13 is what makes day 7 a measure of *durable* learning rather than of what was looked
+at most recently. It is also the rule most likely to be broken accidentally.
+
+#### Day 7 — assessment
+
+| | Step |
+|---|---|
+| **P15** | Take the sealed instrument **cold** — no review, no warm-up, no glancing at cards first. Complete **all free-recall prompts before opening the transfer items**, and do not go back. |
+| **P16** | Score with arm labels hidden. Shuffle items so arm membership is not inferable during scoring. Score on **day 8** if you can stand the wait. |
+| **P17** | Record all three measures (§8.2) before consulting the decision rule. |
+| **P18** | Apply §8.4 as written. Do not reinterpret it now that the numbers exist. |
+
+The ordering rule in P15 is not fussiness. Transfer items name the concepts they test, so
+reading one supplies the retrieval cue that free recall was supposed to measure. Taken in
+the wrong order the instrument silently stops measuring recall in both arms at once — and
+because it degrades both arms, the damage is invisible in the final comparison.
+
+### 8.2 Measures
 
 1. **Delayed recall at day 7** — free recall + transfer items, scored blind to arm
 2. **Time on task** — a win that costs 3× the time is not a win
@@ -255,7 +314,25 @@ the thing this project is a bet on.
 
 Measure 3 is the one most likely to be skipped and the one that most changes the plan.
 
-### Precommitted decision rule
+### 8.3 The null threshold
+
+This gate is a single trial at n = 1. Variance is large and unmeasurable.
+
+`[UNSOURCED — my inference]` On an instrument of roughly 20 items, a one- or two-item
+difference between arms is within the noise a single trial produces. Reasoning about
+the instrument, not a cited statistic: with one observation there is no variance
+estimate, so only a difference too large to attribute to a lucky question can be acted
+on.
+
+**Rule: if the arms have to be squinted at to be told apart, the result is null and
+§8.4 row "Arm A ≈ Arm B" applies.** Fix the exact threshold at P5 and write it down.
+
+This gate is deliberately underpowered, and that is acceptable because it is
+**asymmetric**: it cannot demonstrate that animation works, but it can readily detect
+that animation is not working. It is a smoke detector, not a thermometer. Nothing here
+is looking for a p-value; it is looking for whether something obviously happened.
+
+### 8.4 Precommitted decision rule
 
 | Observation | Decision |
 |---|---|
@@ -265,9 +342,44 @@ Measure 3 is the one most likely to be skipped and the one that most changes the
 | Arm A < Arm B | Animation is a distraction. Stop. |
 | Arm A > Arm B but costs 3× the time | Not a win at the stated goal. Re-scope. |
 
+Row 2 is not a consolation outcome. It deletes the parameter-binding layer, the
+scrubber, most of the interactivity surface of the DSL, and the hardest parts of
+Phase 3 — while keeping the measured benefit. **It is potentially the most valuable
+result available**, and it is only reachable because measure 3 exists.
+
 n = 1. This is not science and must never be reported as science. It is a **personal
 decision procedure** designed to be capable of returning "no" — which is the only
 property that makes it worth running.
+
+### 8.5 What this gate cannot do
+
+Stated so it is never overclaimed later:
+
+- **n = 1.** It says nothing about whether animation works for *people* — only for the
+  owner. Any public claim beyond that is unsupported.
+- **No blinding on the learning side.** The owner knows which arm is which and *wants*
+  animation to win. Expectancy alone can move the result.
+- **Two sections are never perfectly matched.** One may simply be easier.
+- **Order effects are recorded (P4) but not eliminated.** A single trial cannot
+  counterbalance.
+- **One trial has no variance estimate.** Hence §8.3.
+
+### 8.6 What v1 must provide for this to be runnable
+
+Derived requirements. Without these the protocol cannot execute at all.
+
+| | Requirement | Serves |
+|---|---|---|
+| **E1** | An **animations-off mode** — the full card and review loop with the animation layer disabled. Arm B is not "read the book offline"; it is the same app minus one variable. | P8, P10 |
+| **E2** | Per-arm wall-clock timing, persisted | P9 |
+| **E3** | Slider-drag and scrub counts, per concept, persisted and exported | P11, measure 3 |
+| **E4** | Source-free export containing all three measures | P17, MUST-9 |
+
+> `[SCOPE — needs owner decision]` **E1 is not currently in the §6 MUST list and should
+> probably be MUST-13.** It is small — a flag through the concept view — but the entire
+> Phase 2 gate is unrunnable without it, and discovering that after v1 ships would mean
+> retrofitting under time pressure. E2–E4 are already covered by MUST-9 and the SHOULD
+> telemetry item; E1 is the genuine gap.
 
 > `[OPEN — OQ-3]` The owner has not yet stated whether they would honour a "stop"
 > outcome. If the honest answer is "I would keep building regardless," this section is
