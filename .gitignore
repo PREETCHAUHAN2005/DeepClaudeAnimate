@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Environment — NEVER commit real secrets. `.env.example` IS committed.
+.env
+.env.*
+!.env.example
+
+# Test / coverage
+coverage/
+.vitest/
+playwright-report/
+test-results/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code local state
+.claude/settings.local.json
+
+# L1 — PRIVATE SOURCE TEXT NEVER ENTERS VERSION CONTROL.
+# Pasted book sections are user-scoped, private, and must not be redistributed.
+# This is a legal control, not a convenience. Do not remove.
+/private-source/
+*.source.txt
+*.source.md

@@ -1,0 +1,321 @@
+# Scope — v1
+
+> **STATUS: DRAFT — pending research backfill.**
+> Drafted ahead of sequence (before `docs/01-research/` and `docs/02-prd.md`) at owner
+> request, to unblock Phase 1. Every input it needs is already fixed in `SESSION-LOG.md`.
+> Sessions 1–2 may amend it; anticipated amendments are listed in §9.
+
+---
+
+## 1. The thesis this slice must prove
+
+> Interactive, manipulable animation plus spaced retrieval teaches dense technical
+> material better than reading the same material.
+
+v1 is the **thinnest end-to-end artifact that can falsify that sentence.** It is not a
+demo, not a portfolio piece, and not a product. It is an experiment with a UI.
+
+**v1 contains no LLM, no API key, no network call, and no server.** This is the central
+scoping decision and §2 defends it.
+
+---
+
+## 2. Why v1 is hand-authored
+
+There are two independent risks, and building the AI layer first confounds them:
+
+| | Risk | Cost to test | Cost if untested and false |
+|---|---|---|---|
+| **A** | Does animation + spacing teach *the owner* linear algebra better than reading? | ~3 weeks, ₹0 | 3 months building a pipeline for content nobody learns from |
+| **B** | Can an LLM reliably emit valid, mathematically correct AnimationSpecs? | ~4 weeks + API spend | Rework of the generation layer only |
+
+Risk A is upstream of Risk B. If animation does not help, **Risk B never matters.**
+
+So v1 hand-writes three AnimationSpecs and twenty cards. That is perhaps two days of
+content authoring, and it buys a clean answer to Risk A with:
+
+- **zero API spend** — no provider selection needed, which is still open (`OQ-1`)
+- **zero legal exposure** — no ingestion, no crawling, nothing leaves the machine
+- **zero hallucination confound** — if a concept is explained badly, that is the
+  pedagogy's fault, not the model's, and the experiment stays interpretable
+
+The common failure mode in this project category is building the agent pipeline first
+and never discovering the loop does not work. v1 exists specifically to avoid it.
+
+**A hand-authored spec is also the renderer's acceptance test.** If a human cannot
+express "a matrix is a function" in the DSL, an LLM certainly cannot. Authoring the
+three fixtures by hand is how the DSL earns the right to exist.
+
+---
+
+## 3. Chapter selection
+
+**Chapter 2, Linear Algebra.** `contents/linear_algebra.html` on deeplearningbook.org.
+
+Defended against the obvious alternative:
+
+| | Ch. 2 Linear Algebra | Ch. 6 Deep Feedforward Networks |
+|---|---|---|
+| Prerequisites | None | Ch. 2–5 |
+| Visual density | Very high — every object is geometry | Moderate — mostly graph topology |
+| Renderer showcase | A matrix acting on a basis is the single best 2D animation available | Backprop is a DAG walk; less spatial |
+| Self-containment | Complete | Depends on probability, numerical methods |
+| Failure attribution | If learning fails, it is the method | Confounded by missing prerequisites |
+
+Ch. 6 is more impressive. Ch. 2 is more *falsifiable*, and v1 is an experiment. A slice
+whose failure cannot be attributed is a wasted slice.
+
+Ch. 2 also has the highest ceiling for the manipulation differentiator (§4, C3): linear
+transformations are continuous in their parameters, so a slider is not decoration — it
+is the pedagogy.
+
+> `[VERIFY — owner]` Exact section numbers within Ch. 2 are to be confirmed by the owner
+> from their own copy of the book. Per `SESSION-LOG.md` D5 the book is **not crawled**;
+> this document therefore names *concepts*, not section numbers. Concept names below are
+> standard linear-algebra terms, not quoted text.
+
+---
+
+## 4. The cut rule
+
+Research correction **C3**: NotebookLM 2026 ships video overviews with animated visuals,
+quizzes, flashcards, mind maps, and slide decks. The seam Manifold occupies is exactly
+two things:
+
+1. **Manipulation** — you can grab the matrix and change it. Video cannot do this.
+2. **Verified correctness** — a symbolic checker proved the transformation shown is real.
+
+**Every v1 feature must be manipulation, verification, or the spaced-repetition loop
+those two feed. Everything else is cut.** If a proposed feature would make Manifold a
+slightly-worse NotebookLM, it does not ship in v1.
+
+Verification is partially deferred in v1 (§6, `MUST-7`): with hand-authored specs the
+renderer is checked against closed-form maths, not SymPy. The full Verifier is Phase 3.
+
+---
+
+## 5. The slice, end to end
+
+One numbered journey. If any step is missing, v1 is not done.
+
+1. Owner pastes one Ch. 2 section into a **private, local-only** input. It never leaves
+   the browser and never enters git (`.gitignore` enforces this).
+2. The app shows a **concept path** for that section — an ordered prerequisite chain,
+   hand-authored, 5–8 nodes.
+3. Owner opens a concept and gets an **original explanation** (hand-written, ours, citing
+   chapter + concept — never the book's prose) and its **animation**.
+4. The animation is **manipulable**: drag a parameter, scrub the timeline, step beats.
+5. Before the reveal, a **predict-then-reveal** gate asks the owner to commit to an
+   answer. This is the retrieval moment, and it is logged.
+6. Owner reviews **20 cards** scheduled by a versioned scheduler.
+7. Ratings persist to **IndexedDB**. The next session's due set reflects them.
+8. Owner exports a **source-free** evaluation record — timings, interactions, ratings,
+   predictions. No book text in the export, by construction.
+
+### The three animations
+
+Chosen for concept coverage first, renderer reuse second.
+
+| # | Animation | The one concept it exists to teach | Primary interaction |
+|---|---|---|---|
+| **A1** | 2×2 matrix acting on the basis vectors | *A matrix is a function, not a table of numbers* | 4 sliders on the matrix entries; the grid deforms live |
+| **A2** | Linear dependence and span | *Why `Ax = b` has zero, one, or infinitely many solutions* | Drag two vectors; the spanned region collapses to a line at dependence |
+| **A3** | Eigenvectors of a 2×2 | *Some directions are only scaled, never rotated* | Sweep a vector around the circle; it snaps/highlights when it stops rotating |
+
+A1 and A3 share the `matrixTransform` machinery; A2 exercises a distinct span actor.
+Three animations, two actor families — enough to prove the DSL generalises, small enough
+to hand-author in days.
+
+**A1 is the make-or-break.** If the "matrix as function" animation does not produce a
+visible click of understanding, the thesis is in trouble regardless of the other two.
+
+### The twenty cards
+
+Not twenty definitions. Distribution is deliberate:
+
+| Type | Count | Purpose |
+|---|---|---|
+| Recall | 6 | Definitions, notation |
+| Application | 6 | Compute or predict a result |
+| **Misconception** | 4 | Target a known wrong belief (e.g. matrix multiplication commutes) |
+| **Transfer** | 4 | Same idea, unseen surface form — the only cards that test understanding |
+
+Recall-only cards would measure memorisation and tell us nothing about the thesis.
+
+---
+
+## 6. MoSCoW
+
+### MUST — v1 is not done without these
+
+| ID | Requirement | Acceptance criterion |
+|---|---|---|
+| MUST-1 | `AnimationSpec` v0.1 Zod schema, `.strict()` throughout | Bounded numerics, enums not free strings, capped array lengths and total duration. A fuzz suite of malformed specs is rejected, never rendered. |
+| MUST-2 | Deterministic SVG renderer | Same spec ⇒ same frames. No `eval`, no `new Function`, no `dangerouslySetInnerHTML`. |
+| MUST-3 | Three hand-authored fixtures A1–A3 | All validate against MUST-1 and render without warnings. |
+| MUST-4 | `parameterSlider` + `stepScrubber` | Dragging a slider updates the render within one frame. |
+| MUST-5 | `predictThenReveal` gate | Prediction is captured before reveal is reachable. |
+| MUST-6 | Private paste-in flow | Source text never leaves the browser, never enters git, never appears in an export. |
+| MUST-7 | Deterministic geometric sanity check | For A1/A3, drawn vectors are asserted against closed-form results in tests. **An animation is never the sole authority on the maths it shows.** |
+| MUST-8 | 20 cards + scheduler + review UI | Ratings persist across reload; due set recomputes correctly. |
+| MUST-9 | Source-free evaluation export | Contains timings, interactions, ratings, predictions. Contains no book text. |
+| MUST-10 | Concept path, 5–8 nodes | Rendered, ordered, navigable. |
+| MUST-11 | WCAG 2.1 AA on the review loop | Keyboard-operable, visible focus, non-colour-only state. Animation respects `prefers-reduced-motion`. |
+| MUST-12 | Typecheck, lint, tests, production build all clean | CI-green equivalent locally. |
+
+### SHOULD
+
+- Browser performance trace against the ≤16 ms frame budget (`OQ-4`, Phase 1 exit)
+- Local-only usage telemetry: slider-drag counts, scrub events, time per concept —
+  **required by the Phase 2 evaluation**, so this is SHOULD only in ordering, not in
+  importance
+- A fourth animation: norms as unit balls, with a `p` slider morphing L1 → L2 → L∞
+
+### COULD
+
+- Keyboard shortcuts for review ratings
+- Dark mode
+- Concept-path progress indicator
+
+### WON'T — v1
+
+Explicitly out. Restating `CLAUDE.md` non-goals plus slice-specific cuts:
+
+1. Any LLM call, any provider, any API key
+2. Any server, any database, any auth
+3. Ingestion by URL — paste only, no crawling (`SESSION-LOG.md` D5)
+4. FSRS — a versioned simple scheduler suffices for one review session. FSRS-6 is the
+   correct long-term choice but scheduler sophistication cannot rescue a false thesis.
+5. Canvas, Three.js, WebGL — SVG only in v0.1
+6. Raw LaTeX passthrough — KaTeX with `trust: false`, from a constrained field
+7. Chapters other than 2
+8. Video export, mobile apps, sharing, collaboration, marketplace
+9. Multi-user anything
+10. Public deployment of any kind
+11. The Verifier agent and SymPy (Phase 3)
+12. Manim, in any form
+
+---
+
+## 7. Build sequence
+
+Phase 1, after Phase 0 completes. Roughly three weeks at 10–15 h/week.
+
+| Step | Deliverable | Gate |
+|---|---|---|
+| 1.1 | `packages/spec` — Zod schema + semantic validator + fuzz suite | MUST-1 |
+| 1.2 | A1 fixture, hand-authored | MUST-3 |
+| 1.3 | `packages/renderer` — SVG, deterministic 2×2 maths | MUST-2, MUST-7 |
+| 1.4 | Slider + scrubber + predict-then-reveal | MUST-4, MUST-5 |
+| 1.5 | A2, A3 fixtures — **the DSL generalisation test** | MUST-3 |
+| 1.6 | Next.js app shell, private paste flow, IndexedDB | MUST-6 |
+| 1.7 | Concept path + 20 cards + scheduler + review UI | MUST-8, MUST-10 |
+| 1.8 | Telemetry + source-free export | MUST-9 |
+| 1.9 | A11y pass, perf trace, full verification | MUST-11, MUST-12 |
+
+**Step 1.5 is the real checkpoint.** If A2 and A3 require schema changes, the DSL was
+overfitted to A1 and will not survive an LLM. Budget for one schema revision there; if
+it needs three, stop and redesign before continuing.
+
+Dependencies are approved per-step, not up front (`CLAUDE.md`: no new dependency without
+asking). Working assumption is a hand-written renderer with no maths-visualisation
+library — three animations do not justify the dependency, and owning the renderer is the
+entire point of the AnimationSpec decision.
+
+---
+
+## 8. The Phase 2 evaluation
+
+Not part of v1's build, but v1 must be **instrumented for it**, which is why it is
+specified here.
+
+### Design
+
+Research correction **C2**: in mathematics specifically, spacing holds up (g = 0.28)
+but retrieval practice does **not** (g = 0.18, 95% CI crosses zero). So the naive
+"Manifold vs reading" comparison would test the part that already has evidence and leave
+the load-bearing part unmeasured.
+
+**Hold cards constant. Isolate animation.**
+
+| Arm | Content | What it isolates |
+|---|---|---|
+| **A** | Read section + 10 cards + **animations** | full loop |
+| **B** | Read section + 10 cards, **no animations** | cards and spacing alone |
+
+Two comparable Ch. 2 sections, one per arm. Both arms get spacing, because spacing is
+the part the evidence supports. The delta between arms **is** the animation effect —
+the thing this project is a bet on.
+
+### Measures
+
+1. **Delayed recall at day 7** — free recall + transfer items, scored blind to arm
+2. **Time on task** — a win that costs 3× the time is not a win
+3. **Interaction telemetry** — slider drags and scrubs per concept
+
+Measure 3 is the one most likely to be skipped and the one that most changes the plan.
+
+### Precommitted decision rule
+
+| Observation | Decision |
+|---|---|
+| Arm A recall > Arm B, **and** sliders were used | **Proceed to Phase 3.** Thesis supported. |
+| Arm A ≈ Arm B, sliders barely used | Interactivity is not the mechanism. Cut it. Ship static + spaced. Enormous complexity saved. |
+| Arm A ≈ Arm B, sliders used heavily | Animation is engaging but not effective. The honest read is that the thesis is wrong. |
+| Arm A < Arm B | Animation is a distraction. Stop. |
+| Arm A > Arm B but costs 3× the time | Not a win at the stated goal. Re-scope. |
+
+n = 1. This is not science and must never be reported as science. It is a **personal
+decision procedure** designed to be capable of returning "no" — which is the only
+property that makes it worth running.
+
+> `[OPEN — OQ-3]` The owner has not yet stated whether they would honour a "stop"
+> outcome. If the honest answer is "I would keep building regardless," this section is
+> replaced with craft-and-portfolio success criteria instead. That is a legitimate
+> choice; it simply changes which plan is real. **A gate that will be rationalised past
+> is worse than no gate.**
+
+---
+
+## 9. Top 5 risks
+
+| # | Risk | Mitigation | Kill criterion |
+|---|---|---|---|
+| **R1** | Animation is engaging but not *effective* — the most likely failure, and the hardest to admit | Phase 2 isolates animation from cards (§8) | Arm A ≈ Arm B with heavy slider use ⇒ thesis wrong |
+| **R2** | DSL overfits to A1 and cannot express A2/A3 | Step 1.5 is an explicit checkpoint | Three schema redesigns to fit three animations ⇒ the DSL is not a DSL, it is a config file for one animation |
+| **R3** | Hand-authoring quality ceiling is unreachable by an LLM — v1 succeeds, Phase 3 cannot reproduce it | Log authoring time per fixture; C4 two-stage generation | >2 h/fixture by hand ⇒ generation is implausible at Phase 3, re-scope before spending on a provider |
+| **R4** | Legal position changes for the public path | Private-first; BYOC already in the architecture, so public needs no rewrite | `OQ-2` review returns negative ⇒ permanently private. **v1 is unaffected either way.** |
+| **R5** | Scope creep into a "platform" before the loop works | §6 WON'T list; `CLAUDE.md` non-goals | Any v1 work that is neither manipulation, verification, nor the review loop ⇒ cut on sight |
+
+R1 is the real risk. R2–R5 are recoverable engineering problems; R1 ends the project, and
+it is the one that will be easiest to explain away.
+
+---
+
+## 10. Anticipated amendments from Sessions 1–2
+
+This document is DRAFT. Expected changes:
+
+- **From `01-research/01-problem.md`** — if the maths-specific evidence is worse than C2
+  suggests, §8 gains a second delayed-recall checkpoint.
+- **From `01-research/05-legal.md`** — may tighten §5 step 1 beyond "local only."
+- **From `01-research/04-animation-approaches.md`** — if the stress-test of spec-driven
+  rendering fails, §5's three animations are re-derived. `SESSION-LOG.md` records this
+  decision as made, so the bar for reopening it is high, but it is not zero.
+- **From `02-prd.md`** — `MUST-*` IDs here are renumbered to `MFD-###`.
+
+---
+
+## 11. Definition of done — v1
+
+- [ ] All twelve `MUST-*` acceptance criteria met
+- [ ] Typecheck, lint, tests, production build clean
+- [ ] Production dependency audit clean
+- [ ] The full journey in §5, steps 1–8, completes in a real browser
+- [ ] Telemetry captures slider drags, scrubs, and time per concept
+- [ ] An export contains zero book text — verified by inspection, not assumption
+- [ ] `SESSION-LOG.md` appended; everything committed
+
+**Not in the definition of done:** any claim that the thesis is proven. v1 produces the
+instrument. Phase 2 produces the evidence. Conflating them is the failure this whole
+document is arranged to prevent.
