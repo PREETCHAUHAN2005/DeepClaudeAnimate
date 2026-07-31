@@ -226,9 +226,9 @@ running, so missing it costs a full re-run of the seven days.
 ### SHOULD
 
 - Browser performance trace against the ≤16 ms frame budget (`OQ-4`, Phase 1 exit)
-- A fourth animation, **A4**: norms as unit balls in §2.5, with a `p` slider morphing
-  L¹ → L² → L^∞. Promoted in priority by OQ-8 — if §2.5 becomes an evaluation arm, this
-  stops being optional.
+- ~~A fourth animation, **A4**: norms as unit balls in §2.5.~~ **Blocked until after the
+  Phase 2 gate** (OQ-8, Option A). §2.5 is Arm B; animating it would destroy the control.
+  Revisit on day 8.
 
 *(Usage telemetry was here. Promoted to MUST-14 on 2026-07-31 — see OQ-7.)*
 
@@ -328,20 +328,25 @@ run must be discarded rather than interpreted.
 | **P5** | Set the null threshold (§8.3) **now**, before any data exists. In the same file, record **your predicted outcome and how confident you are**. | A threshold chosen after seeing results is not a threshold. The prediction costs thirty seconds and closes the retrospective-rationalisation route: on day 7 you cannot claim you "always suspected" an outcome the file contradicts. |
 | **P6** | **Pre-register**: commit P1–P5 and the sealed instrument to git before the first learning session. | The commit hash and timestamp are the proof that the rule predates the data. This repo is the pre-registration; use it. |
 
-> `[OPEN — OQ-8]` **P1 is harder to satisfy than it looked.** The confirmed structure in
-> §3.1 shows Chapter 2 is a dependency chain — 2.5 → 2.6 → 2.7 → 2.8 → 2.9, with 2.12
-> resting on most of it. Strictly independent, length-matched pairs may not exist.
+> `[RESOLVED 2026-07-31 — owner, Option A]` **The P1 pair is fixed: §2.4 vs §2.5.**
 >
-> Least-bad candidate: **§2.5 Norms** vs **§2.6 Special Kinds of Matrices and Vectors** —
-> comparable length, both concrete and visual, and the dependency is a single definition
-> (2.6's unit vector uses the L² norm) rather than a conceptual prerequisite. That
-> definition can be supplied to both arms in the preamble, neutralising it.
+> | | Section | Animation |
+> |---|---|---|
+> | **Arm A** | §2.4 Linear Dependence and Span | **A2**, plus predict-then-reveal |
+> | **Arm B** | §2.5 Norms | none |
 >
-> Alternative: **§2.5** vs **§2.10 + §2.11 combined** — genuinely independent, but the
-> combination has to be length-matched by hand, which introduces its own judgement call.
+> §2.4 and §2.5 are **siblings, not a chain**: span does not require norms, norms does
+> not require span. Both are substantial, comparable in length, and concrete. This is the
+> only genuinely independent pair in Chapter 2 that also has an animation on one side —
+> see §3.2 for why the chain rules the others out.
 >
-> Not decided. Whichever pair is chosen, **record the residual dependency in the P6
-> pre-registration** so it is weighed at day 7 rather than discovered there.
+> P2's coin flip still applies to **which arm is which** only if both sections have
+> animations. They do not, so P2 is **satisfied by construction here** and is instead
+> spent on P3's ordering. P4 (randomised study order) applies unchanged and still matters.
+>
+> **A4 must not be built before the gate runs.** The §6 SHOULD item animates §2.5 — which
+> is Arm B. Building it would mean deliberately withholding something that exists, and one
+> accidental click contaminates the control arm irrecoverably. Defer A4 until after day 7.
 
 #### Day 0 — learning sessions
 
@@ -439,6 +444,13 @@ Stated so it is never overclaimed later:
 - **Order effects are recorded (P4) but not eliminated.** A single trial cannot
   counterbalance.
 - **One trial has no variance estimate.** Hence §8.3.
+- **One animation, generalised to animation-in-general.** This is the cost of Option A
+  (§8.1, P1). The gate tests **A2 on §2.4** and nothing else; A1 and A3 never enter the
+  experiment. A positive result licenses "manipulable animation of a span concept helped
+  me," and the leap to "animation helps" is an inference, not a measurement.
+  Accepted deliberately: at n = 1 a clean result on one animation beats a contaminated
+  result on two, and the gate's job is to detect whether an effect **exists**, not to
+  size it. Stated here so the leap is never made silently.
 
 ### 8.6 What v1 must provide for this to be runnable
 

@@ -73,26 +73,32 @@ complicates Phase 2 protocol step P1. Split out as **OQ-8**.
 come from the owner reading their own copy.
 **Status:** `[VERIFY — owner]`.
 
-### OQ-8 — Phase 2 needs two independent sections; Chapter 2 may not have a pair
-
-**Question:** Which two Ch. 2 sections form the Arm A / Arm B pair for the Phase 2 gate?
-**Blocks:** the Phase 2 gate. Not Phase 1 — but it must be settled before P6
-pre-registration, and the answer may influence which concept path v1 builds.
-**Problem:** protocol step P1 requires two sections of comparable length and difficulty
-with **neither a prerequisite of the other**. §3.1 shows Ch. 2 is a chain:
-2.5 → 2.6 → 2.7 → 2.8 → 2.9, and 2.12 rests on most of it. Only 2.10 is substantially
-free-standing, and it is much shorter than the rest.
-**Candidates:** (a) §2.5 Norms vs §2.6 Special Kinds of Matrices and Vectors — comparable
-length, dependency is one definition that can be supplied to both arms in the preamble;
-(b) §2.5 vs §2.10 + §2.11 combined — genuinely independent but needs manual
-length-matching.
-**Leaning:** (a). The residual dependency is a single definition, not a concept.
-**Status:** raised 2026-07-31. Whichever is chosen, the residual dependency is recorded
-in the P6 pre-registration so it is weighed at day 7 rather than discovered there.
-
 ---
 
 ## Resolved
+
+### ~~OQ-8 — Which two sections form the Phase 2 pair?~~
+
+**Resolved 2026-07-31 — owner chose Option A. Arm A = §2.4 (animated, A2);
+Arm B = §2.5 (no animation).** Recorded in `docs/03-scope-v1.md` §8.1 under P1.
+
+**Why this pair.** §2.4 and §2.5 are siblings, not a chain — span does not require norms,
+norms does not require span. Both are substantial and comparable in length. It is the only
+genuinely independent pair in Ch. 2 that also has an animation on one side: §2.7 (A3) has
+2.5 and 2.6 upstream of it, and §2.11 (A1) sits downstream of 2.7 with only the much
+shorter §2.10 to match it.
+
+**Superseded:** the earlier leaning toward §2.5 vs §2.6 was withdrawn. That pair needed a
+workaround for a shared definition (2.6's unit vector uses the L² norm); §2.4 vs §2.5
+needs none.
+
+**Accepted cost:** the gate tests **one** animation. A1 and A3 are never evaluated. At
+n = 1 a clean result on one animation beats a contaminated result on two, and the gate's
+job is to detect whether an effect exists rather than to size it. Recorded as an explicit
+limit in `docs/03-scope-v1.md` §8.5 so the generalisation is never made silently.
+
+**Consequence for the build:** **A4 (norms unit balls, §2.5) must not be built before the
+gate runs** — it would animate Arm B. Deferred until after day 7.
 
 ### ~~OQ-7 — Should evaluation telemetry be a MUST?~~
 
