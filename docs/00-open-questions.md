@@ -27,7 +27,15 @@ need it.
 too easily copied electronic formats of the book." Serving the text is settled — never.
 The open part is whether *our own* animations and cards that cite chapter and concept
 are publishable.
-**Gap:** owner is in India; the 2025–26 case law surveyed is US. Applicability unknown.
+**India — researched 2026-07-31, `docs/01-research/05-legal.md`.** Section 52(1)(a) covers
+private/personal use including research. In *ANI Media v OpenAI*, an interim order of
+24 July 2026 held OpenAI's storage of ANI content for training fell **within** that
+exception. But Section 52 does **not** extend to commercial large-scale TDM, and a
+Commerce Ministry panel is reviewing the Act. So: **v1 private use sits close to the
+statutory paradigm case; public multi-tenant does not.** Law is live and may move.
+**Remaining gap:** whether the private-use frame survives multi-tenancy, market-substitution
+risk (the *Thomson Reuters v Ross* factor), and derivative-work risk on figure-adjacent
+animations. These are the three questions to put to a lawyer.
 **Concrete instance found 2026-07-31:** §2.7 contains **Figure 2.3** — the unit circle
 transformed by A, scaled along each eigenvector direction. Animation A3 teaches the same
 idea. The mathematical fact is not copyrightable; a close visual transcription of that
@@ -72,6 +80,34 @@ complicates Phase 2 protocol step P1. Split out as **OQ-8**.
 **Constraint:** the book is **not crawled** (`SESSION-LOG.md` Session 00 D5). This must
 come from the owner reading their own copy.
 **Status:** `[VERIFY — owner]`.
+
+### OQ-9 — Pasted source destroys the mathematics
+
+**Question:** Is text paste a viable input format for Phase 3, given that equations degrade
+badly in transit?
+**Blocks:** Phase 3 pipeline design. **Not** Phase 1 — v1 content is hand-authored.
+**Observed 2026-07-31, not inferred.** When the owner supplied Chapter 2 through the private
+paste path, prose survived intact but mathematics did not: superscripts and subscripts
+flattened onto separate lines, norm bars and summation symbols lost, `L^p` split into three
+tokens, whole expressions reduced to fragments.
+**Why it is serious:** the loss happens **at ingestion, before any agent sees it**. An
+extractor cannot recover an equation whose information is already gone. Any Phase 3 plan
+assuming pasted text is a faithful source is built on sand.
+**Test before scheduling Phase 3:** sample ten sections, measure equation recovery fidelity.
+**Kill criterion:** below ~90% recovery, text paste is the wrong input format — move to
+structured input (LaTeX source, or per-equation manual entry) before building the pipeline.
+**Status:** raised 2026-07-31 in `docs/01-research/06-feasibility.md` F2.
+
+### OQ-10 — Notation resolution is diagnosed but unsolved
+
+**Question:** How does a generated explanation resolve a symbol defined chapters earlier?
+**Blocks:** nothing in v1 — explicitly out of scope. Blocks any claim of whole-chapter
+coverage.
+**Why it is logged:** `01-problem.md` identifies unresolvable local notation as one of four
+root causes of textbook failure, and Manifold addresses only two of the four. This is the
+most likely source of confidently-wrong generated content: an agent that does not know what
+a symbol refers to will invent a meaning.
+**Status:** open, deferred. Recorded so it is never claimed as solved.
 
 ---
 

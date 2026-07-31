@@ -239,3 +239,92 @@ Task: run the human learning evaluation and capture the three-scene performance 
 Definition of done: evidence is recorded without inventing delayed results; continue,
 pivot, or stop according to the precommitted thresholds.
 ```
+
+---
+
+## ⚠️ Sessions 00–14 above describe artifacts that did not exist — 2026-07-30
+
+**Every file listed above was absent from disk.** A recursive listing of the project root
+returned exactly three files: `CLAUDE.md`, `PROMPT-PACK.md`, `SESSION-LOG.md`. No `docs/`,
+no `plans/`, no `packages/`, no `.git`.
+
+The **decisions** in those entries survived and are sound. The **artifacts** did not.
+Entries above should be read as a decision record, never as a description of the repo.
+
+Recovery is planned in `plans/20260730-phase0-reconstruction.md`. First corrective action:
+`git init`, now pushed to `github.com/PREETCHAUHAN2005/DeepClaudeAnimate` (private).
+
+---
+
+## Session 0 (rebuild) — Phase 0 scope and gate — 2026-07-30 → 07-31
+
+**Goal:** re-establish a committed repo and a runnable Phase 2 evaluation gate.
+
+**Produced:**
+- `plans/20260730-phase0-reconstruction.md`
+- `docs/03-scope-v1.md` — 14 MUSTs, P1–P18 protocol, precommitted decision rule
+- `docs/00-open-questions.md`
+
+**Decisions made:**
+- D1: v1 is fully hand-authored — no LLM, no server, no API key. Separates "does animation
+  teach?" from "can an LLM generate specs?" and tests the first for ₹0.
+- D2: MUST-13 animations-off mode; MUST-14 evaluation telemetry. Neither is optional;
+  MUST-14 **cannot be retrofitted** — the data exists only during the sessions.
+- D3: Phase 2 arms fixed as **§2.4 (animated, A2) vs §2.5 (control)** — the only genuinely
+  independent pair in Ch. 2 with an animation on one side.
+- D4: OQ-3 answered — a stop outcome will be honoured. §8.4 is binding.
+
+**Rejected, and why:**
+- §2.5 vs §2.6 as the evaluation pair — needed a workaround for a shared definition.
+- Testing two animations (Option C) — at n = 1, a clean result on one beats a contaminated
+  result on two.
+- Building A4 (norms, §2.5) before day 7 — it would animate the control arm.
+
+---
+
+## Session 01 (rebuild) — Research — 2026-07-31
+
+**Goal:** test the learning, market, animation, legal and feasibility premises with
+sourced evidence.
+
+**Produced:** `docs/01-research/01-problem.md` … `06-feasibility.md`.
+
+**Decisions made:**
+- D1: **The "I learn best from animation, not prose" premise is retired.** It is a
+  learning-styles claim; the 2024 matching-hypothesis meta-analysis finds effects too small
+  and infrequent to act on. Replaced with a stronger, material-based justification: linear
+  algebra's referents are spatial and dynamic, so a diagram encodes them isomorphically
+  where prose encodes them symbolically.
+- D2: Spec-driven rendering **confirmed** after stress-test — one documented Manim case
+  took 51 minutes to render 10 seconds of 480p. Expressiveness ceiling accepted as a
+  permanent, tracked cost.
+- D3: The wedge is **verification and accumulated primitives**, not generation. The
+  generation layer is a wrapper; `03-wedge.md` concedes this outright.
+- D4: Private-first is the **legally strongest** configuration, not a compromise — India's
+  Section 52(1)(a) private-use exception fits v1 closely.
+
+**Rejected, and why:**
+- Claiming animation has strong evidential support — meta-analyses show consistent effects
+  for **static diagrams** and less consistent ones for animation. The project bets on the
+  weaker half of a strong literature and now says so in writing.
+
+**Open / blocked:**
+- [ ] **OQ-9 — pasted source destroys the mathematics.** Observed, not inferred, when
+      Ch. 2 was supplied. Blocks Phase 3 input design; test 10 sections before scheduling.
+- [ ] OQ-10 — notation resolution diagnosed, unsolved, out of v1 scope.
+- [ ] OQ-2 — public release still needs a real opinion; three specific questions listed.
+
+**Assumptions I made without asking — VERIFY THESE:**
+- A1: §§2.1–2.3 titles are still unknown and were **not** guessed. Needed only for the
+  concept path (MUST-10).
+
+**NEXT SESSION — paste this to start:**
+```text
+Read CLAUDE.md, docs/01-research/*.md, docs/03-scope-v1.md, and the last entry of
+SESSION-LOG.md. Do not read anything else.
+Task: write docs/02-prd.md — MFD-### requirements with acceptance criteria, one primary
+persona, the core loop as a numbered journey, non-functionals, >=10 non-goals, and
+leading vs lagging metrics. Renumber the 14 MUST-* IDs in docs/03-scope-v1.md to MFD-###.
+Definition of done: docs/02-prd.md written, scope doc renumbered and its DRAFT banner
+cleared or its remaining amendments listed, SESSION-LOG.md updated.
+```
