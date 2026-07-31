@@ -73,19 +73,6 @@ complicates Phase 2 protocol step P1. Split out as **OQ-8**.
 come from the owner reading their own copy.
 **Status:** `[VERIFY — owner]`.
 
-### OQ-7 — Should evaluation telemetry be a MUST?
-
-**Question:** Promote E2 (per-arm wall-clock timing) and E3 (per-concept slider and
-scrub counts) from the §6 SHOULD bullet to **MUST-14** in `docs/03-scope-v1.md`?
-**Blocks:** nothing now. Blocks the Phase 2 gate if unresolved before v1 ships.
-**Argument for:** identical to the one that made E1 into MUST-13. §8.2 measure 3 decides
-row 2 of the decision rule — the branch that deletes the whole interactivity layer. A
-measure that decides a branch that large is not a SHOULD. Neither can be retrofitted:
-the data exists only while the learning sessions are running.
-**Argument against:** a second scope increase on the same day, on a doc still marked
-DRAFT. Telemetry is cheap but not free, and v1 is already 13 MUSTs.
-**Status:** raised 2026-07-31, proposed in `docs/03-scope-v1.md` §8.7, not applied.
-
 ### OQ-8 — Phase 2 needs two independent sections; Chapter 2 may not have a pair
 
 **Question:** Which two Ch. 2 sections form the Arm A / Arm B pair for the Phase 2 gate?
@@ -106,6 +93,17 @@ in the P6 pre-registration so it is weighed at day 7 rather than discovered ther
 ---
 
 ## Resolved
+
+### ~~OQ-7 — Should evaluation telemetry be a MUST?~~
+
+**Resolved 2026-07-31 — owner: yes.** E2 (per-arm wall-clock timing) and E3 (per-concept
+slider and scrub counts) are now **MUST-14** in `docs/03-scope-v1.md` §6, built at step
+1.8, and included in the MUST-9 export. §6 SHOULD no longer carries telemetry.
+
+Decisive argument: unlike MUST-13, this **cannot be retrofitted**. The data exists only
+while the learning sessions are running, so omitting it costs a full re-run of the seven
+days — and without it, rows 1 and 2 of the §8.4 decision rule collapse into one
+uninterpretable result.
 
 ### ~~OQ-3 — Would a "stop" outcome be honoured?~~
 

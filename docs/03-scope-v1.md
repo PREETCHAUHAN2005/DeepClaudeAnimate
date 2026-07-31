@@ -211,17 +211,26 @@ Recall-only cards would measure memorisation and tell us nothing about the thesi
 | MUST-12 | Typecheck, lint, tests, production build all clean | CI-green equivalent locally. |
 | MUST-13 | **Animations-off mode** (Arm B) | The full read → cards → review loop runs with the animation layer disabled. Content, card count, card types, and scheduling are identical to Arm A; the **only** difference is the absence of animations. Toggle is per-concept-path and persists in the evaluation export. |
 
+| MUST-14 | **Evaluation telemetry** | Per-arm wall-clock timing (session start/end) and per-concept interaction counts (slider drags, scrub events), captured automatically, persisted to IndexedDB, and included in the MUST-9 export. Never self-reported. |
+
 MUST-13 exists solely to make the Phase 2 gate runnable (§8.6 E1). Arm B is *the same
 app minus one variable*, not "read the section offline" — otherwise the comparison
 measures the app, not the animation, and the gate answers a question nobody asked.
 
+MUST-14 (§8.6 E2–E3) is what separates rows 1 and 2 of the decision rule. Without it the
+gate can report *whether* recall improved but not *why*, collapsing "interactivity works"
+and "the animations worked as static pictures" into one unusable result. Unlike MUST-13
+it **cannot be retrofitted** — the data exists only while the learning sessions are
+running, so missing it costs a full re-run of the seven days.
+
 ### SHOULD
 
 - Browser performance trace against the ≤16 ms frame budget (`OQ-4`, Phase 1 exit)
-- Local-only usage telemetry: slider-drag counts, scrub events, time per concept —
-  **required by the Phase 2 evaluation**, so this is SHOULD only in ordering, not in
-  importance
-- A fourth animation: norms as unit balls, with a `p` slider morphing L1 → L2 → L∞
+- A fourth animation, **A4**: norms as unit balls in §2.5, with a `p` slider morphing
+  L¹ → L² → L^∞. Promoted in priority by OQ-8 — if §2.5 becomes an evaluation arm, this
+  stops being optional.
+
+*(Usage telemetry was here. Promoted to MUST-14 on 2026-07-31 — see OQ-7.)*
 
 ### COULD
 
@@ -262,7 +271,7 @@ Phase 1, after Phase 0 completes. Roughly three weeks at 10–15 h/week.
 | 1.5 | A2, A3 fixtures — **the DSL generalisation test** | MUST-3 |
 | 1.6 | Next.js app shell, private paste flow, IndexedDB | MUST-6 |
 | 1.7 | Concept path + 20 cards + scheduler + review UI + **animations-off mode** | MUST-8, MUST-10, MUST-13 |
-| 1.8 | Telemetry + source-free export | MUST-9 |
+| 1.8 | Telemetry + source-free export | MUST-9, MUST-14 |
 | 1.9 | A11y pass, perf trace, full verification | MUST-11, MUST-12 |
 
 **Step 1.5 is the real checkpoint.** If A2 and A3 require schema changes, the DSL was
@@ -438,8 +447,8 @@ Derived requirements. Without these the protocol cannot execute at all.
 | | Requirement | Serves |
 |---|---|---|
 | **E1** | An **animations-off mode** — the full card and review loop with the animation layer disabled. Arm B is not "read the book offline"; it is the same app minus one variable. → **MUST-13** | P8, P10 |
-| **E2** | Per-arm wall-clock timing, persisted | P9 |
-| **E3** | Slider-drag and scrub counts, per concept, persisted and exported | P11, measure 3 |
+| **E2** | Per-arm wall-clock timing, persisted → **MUST-14** | P9 |
+| **E3** | Slider-drag and scrub counts, per concept, persisted and exported → **MUST-14** | P11, measure 3 |
 | **E4** | Source-free export containing all three measures | P17, MUST-9 |
 
 > `[RESOLVED 2026-07-31 — owner]` **E1 is now MUST-13** in §6. The Phase 2 gate is
@@ -463,9 +472,9 @@ The same argument that made E1 a MUST applies to E2 and E3 unchanged: the gate c
 run without them, and they cannot be retrofitted after the learning sessions have
 happened, because the data they capture only exists while the sessions are running.
 
-**Proposed:** promote to **MUST-14** — per-arm wall-clock timing plus per-concept
-interaction counts, persisted and included in the MUST-9 export.
-`[OPEN — OQ-7]` Not applied; awaiting the owner, since it is a second scope increase.
+`[RESOLVED 2026-07-31 — owner]` **Applied. E2 and E3 are now MUST-14** — per-arm
+wall-clock timing plus per-concept interaction counts, persisted and included in the
+MUST-9 export. §6 SHOULD no longer carries telemetry.
 
 > `[OPEN — OQ-3]` The owner has not yet stated whether they would honour a "stop"
 > outcome. If the honest answer is "I would keep building regardless," this section is
@@ -506,7 +515,7 @@ This document is DRAFT. Expected changes:
 
 ## 11. Definition of done — v1
 
-- [ ] All thirteen `MUST-*` acceptance criteria met
+- [ ] All fourteen `MUST-*` acceptance criteria met
 - [ ] Typecheck, lint, tests, production build clean
 - [ ] Production dependency audit clean
 - [ ] The full journey in §5, steps 1–8, completes in a real browser
