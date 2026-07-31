@@ -69,10 +69,43 @@ Ch. 2 also has the highest ceiling for the manipulation differentiator (§4, C3)
 transformations are continuous in their parameters, so a slider is not decoration — it
 is the pedagogy.
 
-> `[VERIFY — owner]` Exact section numbers within Ch. 2 are to be confirmed by the owner
-> from their own copy of the book. Per `SESSION-LOG.md` D5 the book is **not crawled**;
-> this document therefore names *concepts*, not section numbers. Concept names below are
-> standard linear-algebra terms, not quoted text.
+### 3.1 Confirmed section structure
+
+`[CONFIRMED 2026-07-31 — owner]` Supplied by the owner from their own copy via the
+private paste path. The book was **not crawled** (`SESSION-LOG.md` D5). Only section
+numbers and titles are recorded here — structural facts. **No source text from the
+chapter is stored in this repository, in any file, at any point.**
+
+| § | Title | Depends on | Notes |
+|---|---|---|---|
+| 2.1 | `[VERIFY — owner]` | — | not supplied |
+| 2.2 | `[VERIFY — owner]` | — | not supplied |
+| 2.3 | `[VERIFY — owner]` | — | not supplied |
+| 2.4 | Linear Dependence and Span | 2.3 | column space, linear independence, singular matrices |
+| 2.5 | Norms | — | L¹ / L² / L^∞ / Frobenius |
+| 2.6 | Special Kinds of Matrices and Vectors | 2.5 (unit vector uses ‖x‖₂) | diagonal, symmetric, orthogonal |
+| 2.7 | Eigendecomposition | 2.6 | includes **Figure 2.3**, unit circle distorted by A |
+| 2.8 | Singular Value Decomposition | 2.7 | |
+| 2.9 | The Moore-Penrose Pseudoinverse | 2.8 | |
+| 2.10 | The Trace Operator | — | short; largely self-contained |
+| 2.11 | The Determinant | 2.7 (product of eigenvalues) | volume expansion/contraction |
+| 2.12 | Example: Principal Components Analysis | 2.5, 2.7, 2.10, 2.11 | capstone; depends on most of the chapter |
+
+Sections 2.1–2.3 were not in the supplied material and are **not guessed**
+(`CLAUDE.md` rule 1). They are tracked in `docs/00-open-questions.md` under OQ-6.
+
+### 3.2 What the confirmed structure revealed
+
+**Chapter 2 is a dependency chain, not a set of independent sections.**
+2.5 → 2.6 → 2.7 → 2.8 → 2.9, with 2.12 depending on most of the chapter. Only 2.10 is
+substantially free-standing, and it is much shorter than the others.
+
+This directly affects Phase 2 protocol step **P1**, which requires two sections
+"neither a prerequisite of the other." That pair is harder to form here than assumed
+when §8 was written. Tracked as **OQ-8**; see §8.1, note under P1–P6.
+
+It does **not** affect the choice of Chapter 2 — the chain is a property of the
+material, and any chapter worth teaching will have one.
 
 ---
 
@@ -116,11 +149,11 @@ One numbered journey. If any step is missing, v1 is not done.
 
 Chosen for concept coverage first, renderer reuse second.
 
-| # | Animation | The one concept it exists to teach | Primary interaction |
-|---|---|---|---|
-| **A1** | 2×2 matrix acting on the basis vectors | *A matrix is a function, not a table of numbers* | 4 sliders on the matrix entries; the grid deforms live |
-| **A2** | Linear dependence and span | *Why `Ax = b` has zero, one, or infinitely many solutions* | Drag two vectors; the spanned region collapses to a line at dependence |
-| **A3** | Eigenvectors of a 2×2 | *Some directions are only scaled, never rotated* | Sweep a vector around the circle; it snaps/highlights when it stops rotating |
+| # | Animation | Anchored to | The one concept it exists to teach | Primary interaction |
+|---|---|---|---|---|
+| **A1** | 2×2 matrix acting on the basis vectors | **§2.11** (and 2.7) | *A matrix is a function, not a table of numbers* | 4 sliders on the matrix entries; the grid deforms live, determinant shown as signed area |
+| **A2** | Linear dependence and span | **§2.4** | *Why `Ax = b` has zero, one, or infinitely many solutions* | Drag two vectors; the spanned region collapses to a line at dependence |
+| **A3** | Eigenvectors of a 2×2 | **§2.7** | *Some directions are only scaled, never rotated* | Sweep a vector around the circle; it snaps/highlights when it stops rotating |
 
 A1 and A3 share the `matrixTransform` machinery; A2 exercises a distinct span actor.
 Three animations, two actor families — enough to prove the DSL generalises, small enough
@@ -128,6 +161,20 @@ to hand-author in days.
 
 **A1 is the make-or-break.** If the "matrix as function" animation does not produce a
 visible click of understanding, the thesis is in trouble regardless of the other two.
+
+**A1's anchoring changed after §3.1.** Chapter 2 has no section dedicated to "a matrix
+as a linear transformation"; the idea surfaces in §2.11, where the determinant is
+described as measuring how much the matrix expands or contracts space, and again in
+§2.7. A1 is therefore anchored to §2.11 with the determinant made visible as the signed
+area of the deformed unit square — which is *better* than the original framing, because
+the concept now has a number attached to it that the learner can watch hit zero.
+
+> `[LEGAL — Phase 4 only]` §2.7 contains **Figure 2.3**: the unit circle transformed by
+> A, showing scaling along each eigenvector direction. A3 is the same idea. The
+> mathematical fact is not copyrightable; a close visual transcription of that specific
+> figure is a weaker position. **Irrelevant while v1 is private.** Before any public
+> release, A3 must be visually re-derived rather than reproduced, and this flag checked
+> against `OQ-2`. Recorded now because it will be invisible later.
 
 ### The twenty cards
 
@@ -271,6 +318,21 @@ run must be discarded rather than interpreted.
 | **P4** | **Randomise** which section is studied first (second coin flip), then record it. Study them on the same day, with a break between. | Whichever is studied second benefits from warmed-up context. A single trial cannot counterbalance, but randomising costs nothing and is strictly better than choosing — recording alone still lets the choice be self-serving. |
 | **P5** | Set the null threshold (§8.3) **now**, before any data exists. In the same file, record **your predicted outcome and how confident you are**. | A threshold chosen after seeing results is not a threshold. The prediction costs thirty seconds and closes the retrospective-rationalisation route: on day 7 you cannot claim you "always suspected" an outcome the file contradicts. |
 | **P6** | **Pre-register**: commit P1–P5 and the sealed instrument to git before the first learning session. | The commit hash and timestamp are the proof that the rule predates the data. This repo is the pre-registration; use it. |
+
+> `[OPEN — OQ-8]` **P1 is harder to satisfy than it looked.** The confirmed structure in
+> §3.1 shows Chapter 2 is a dependency chain — 2.5 → 2.6 → 2.7 → 2.8 → 2.9, with 2.12
+> resting on most of it. Strictly independent, length-matched pairs may not exist.
+>
+> Least-bad candidate: **§2.5 Norms** vs **§2.6 Special Kinds of Matrices and Vectors** —
+> comparable length, both concrete and visual, and the dependency is a single definition
+> (2.6's unit vector uses the L² norm) rather than a conceptual prerequisite. That
+> definition can be supplied to both arms in the preamble, neutralising it.
+>
+> Alternative: **§2.5** vs **§2.10 + §2.11 combined** — genuinely independent, but the
+> combination has to be length-matched by hand, which introduces its own judgement call.
+>
+> Not decided. Whichever pair is chosen, **record the residual dependency in the P6
+> pre-registration** so it is weighed at day 7 rather than discovered there.
 
 #### Day 0 — learning sessions
 
