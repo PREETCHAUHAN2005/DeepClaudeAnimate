@@ -69,7 +69,7 @@ path; structure recorded in `docs/03-scope-v1.md` §3.1. No source text stored.
 
 **Still open: titles of §§2.1, 2.2 and 2.3.** They were not in the supplied material and
 are **not guessed** (`CLAUDE.md` rule 1 — no invention). They are needed only to complete
-the 5–8 node concept path (MUST-10); the three animations are already anchored.
+the 5–8 node concept path (MFD-010); the three animations are already anchored.
 
 **Consequence discovered while resolving this:** Chapter 2 is a dependency chain, which
 complicates Phase 2 protocol step P1. Split out as **OQ-8**.
@@ -139,10 +139,10 @@ gate runs** — it would animate Arm B. Deferred until after day 7.
 ### ~~OQ-7 — Should evaluation telemetry be a MUST?~~
 
 **Resolved 2026-07-31 — owner: yes.** E2 (per-arm wall-clock timing) and E3 (per-concept
-slider and scrub counts) are now **MUST-14** in `docs/03-scope-v1.md` §6, built at step
-1.8, and included in the MUST-9 export. §6 SHOULD no longer carries telemetry.
+slider and scrub counts) are now **MFD-014** in `docs/03-scope-v1.md` §6, built at step
+1.8, and included in the MFD-009 export. §6 SHOULD no longer carries telemetry.
 
-Decisive argument: unlike MUST-13, this **cannot be retrofitted**. The data exists only
+Decisive argument: unlike MFD-013, this **cannot be retrofitted**. The data exists only
 while the learning sessions are running, so omitting it costs a full re-run of the seven
 days — and without it, rows 1 and 2 of the §8.4 decision rule collapse into one
 uninterpretable result.

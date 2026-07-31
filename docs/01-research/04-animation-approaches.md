@@ -64,7 +64,7 @@ person. `docs/03-scope-v1.md` accepts this by scoping to three animations.
 **3. Manim has one advantage we lose: it is a deterministic verifier.** Generated Manim
 either renders or crashes, which is a free correctness signal on *syntax*. Our schema gives
 the same guarantee — but neither catches a spec that is valid and **mathematically wrong**.
-Hence MUST-7's geometric sanity check and the Phase 3 SymPy verifier. Schema validity is
+Hence MFD-007's geometric sanity check and the Phase 3 SymPy verifier. Schema validity is
 not correctness, and it would be easy to confuse the two.
 
 **4. Large schemas degrade generation quality.** Constrained decoding guarantees

@@ -105,7 +105,7 @@ Already in the design; listed so their legal purpose is explicit:
 | Source text never in version control (`.gitignore`) | Verified: 7 tracked files, no chapter text |
 | Raw text user-scoped, encrypted, TTL-expired after derivation | Minimises what exists to be redistributed |
 | Derived artifacts carry `sourceSpans[]` and **cite** chapter/section | Citation, not substitution |
-| Source-free export (MUST-9) | Artifacts leave the system; source does not |
+| Source-free export (MFD-009) | Artifacts leave the system; source does not |
 | Public release behind a separate gate (Phase 4) | The private/commercial line is the legal line |
 
 ---

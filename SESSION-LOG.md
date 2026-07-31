@@ -268,8 +268,8 @@ Recovery is planned in `plans/20260730-phase0-reconstruction.md`. First correcti
 **Decisions made:**
 - D1: v1 is fully hand-authored — no LLM, no server, no API key. Separates "does animation
   teach?" from "can an LLM generate specs?" and tests the first for ₹0.
-- D2: MUST-13 animations-off mode; MUST-14 evaluation telemetry. Neither is optional;
-  MUST-14 **cannot be retrofitted** — the data exists only during the sessions.
+- D2: MFD-013 animations-off mode; MFD-014 evaluation telemetry. Neither is optional;
+  MFD-014 **cannot be retrofitted** — the data exists only during the sessions.
 - D3: Phase 2 arms fixed as **§2.4 (animated, A2) vs §2.5 (control)** — the only genuinely
   independent pair in Ch. 2 with an animation on one side.
 - D4: OQ-3 answered — a stop outcome will be honoured. §8.4 is binding.
@@ -316,7 +316,7 @@ sourced evidence.
 
 **Assumptions I made without asking — VERIFY THESE:**
 - A1: §§2.1–2.3 titles are still unknown and were **not** guessed. Needed only for the
-  concept path (MUST-10).
+  concept path (MFD-010).
 
 **NEXT SESSION — paste this to start:**
 ```text
@@ -327,4 +327,60 @@ persona, the core loop as a numbered journey, non-functionals, >=10 non-goals, a
 leading vs lagging metrics. Renumber the 14 MUST-* IDs in docs/03-scope-v1.md to MFD-###.
 Definition of done: docs/02-prd.md written, scope doc renumbered and its DRAFT banner
 cleared or its remaining amendments listed, SESSION-LOG.md updated.
+```
+
+---
+
+## Session 02 (rebuild) — Product definition — 2026-07-31
+
+**Goal:** define canonical requirements and clear the scope doc's DRAFT status.
+
+**Produced:**
+- `docs/02-prd.md` — problem statement, two personas, core loop, `MFD-###` requirements
+  across v1 / Phase 3 / Phase 4 / deferred, 7 NFRs, 15 non-goals, leading vs lagging
+  metrics.
+- `docs/03-scope-v1.md` — renumbered to `MFD-001..014`, DRAFT cleared, §10 rewritten as a
+  resolved-amendments record.
+
+**Decisions made:**
+- D1: `MFD-###` IDs are canonical in `docs/02-prd.md`; the scope doc *selects* from them
+  rather than defining them. v1 MUSTs map 1:1 onto MFD-001…014 for traceability.
+- D2: NFR-2 cost ceiling set at **₹0 for v1** and **≤ ~$2/chapter for Phase 3**, derived
+  from the F7 kill criterion and anchored against Khanmigo ($4/mo) and Brilliant
+  ($27.99/mo).
+- D3: MFD-021 (structured mathematical input) is **conditional on OQ-9**. If pasted text
+  cannot carry equations at ≥90% fidelity, the input format is replaced before any
+  pipeline is built.
+- D4: MFD-025 (notation resolution) is recorded with **no phase assigned**. It is root
+  cause 3 of four in `01-problem.md` and is genuinely unsolved.
+
+**Rejected, and why:**
+- Setting NFR-3 availability and NFR-5 generation latency targets — both marked
+  `[UNKNOWN — needs verification]` rather than invented. Neither can be set before a
+  provider is chosen (OQ-1).
+- Clearing the DRAFT banner unconditionally — §§2.1–2.3 titles are still outstanding, so
+  the banner records that rather than hiding it.
+
+**Open / blocked:**
+- [ ] §§2.1–2.3 titles (OQ-6) — affects MFD-010 concept path only.
+- [ ] OQ-9 math fidelity test — blocks Phase 3 input design.
+
+**Assumptions I made without asking — VERIFY THESE:**
+- A1: the secondary persona ("self-directed technical reader working through one book they
+  own") was inferred from the primary, not stated by the owner.
+- A2: the 15 non-goals include several never explicitly discussed — notably no LMS
+  integration and no fine-tuning. Both follow from `CLAUDE.md` non-goals.
+
+**NEXT SESSION — paste this to start:**
+```text
+Read CLAUDE.md, docs/02-prd.md, docs/03-scope-v1.md, docs/01-research/04-animation-approaches.md,
+and the last entry of SESSION-LOG.md. Do not read anything else.
+Task: write docs/04-architecture.md (C4 context + container as Mermaid, service
+decomposition, data flow with the trust boundary marked in the diagram, sync vs async,
+caching and cost control, deployment topology with a real monthly figure) and ADRs
+0001-0008 in docs/adr/, seeded from the decisions already recorded in SESSION-LOG.md.
+Zero application code this session.
+Definition of done: architecture doc plus >=8 ADRs in Context/Options/Decision/
+Consequences/Revisit-when form; any unresolved fork appended to docs/00-open-questions.md;
+SESSION-LOG.md updated.
 ```

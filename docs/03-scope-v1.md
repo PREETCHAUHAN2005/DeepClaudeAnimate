@@ -1,9 +1,12 @@
 # Scope — v1
 
-> **STATUS: DRAFT — pending research backfill.**
-> Drafted ahead of sequence (before `docs/01-research/` and `docs/02-prd.md`) at owner
-> request, to unblock Phase 1. Every input it needs is already fixed in `SESSION-LOG.md`.
-> Sessions 1–2 may amend it; anticipated amendments are listed in §9.
+> **STATUS: ACTIVE — research backfill complete 2026-07-31.**
+> Drafted ahead of sequence to unblock Phase 1; Sessions 1 and 2 have since run and the
+> anticipated amendments are resolved in §10. Requirement IDs are now `MFD-###`, defined
+> canonically in `docs/02-prd.md`.
+>
+> One input remains outstanding: **§§2.1–2.3 titles** (OQ-6). They affect only the concept
+> path (MFD-010), not the animations or the evaluation arms.
 
 ---
 
@@ -122,7 +125,7 @@ two things:
 those two feed. Everything else is cut.** If a proposed feature would make Manifold a
 slightly-worse NotebookLM, it does not ship in v1.
 
-Verification is partially deferred in v1 (§6, `MUST-7`): with hand-authored specs the
+Verification is partially deferred in v1 (§6, `MFD-007`): with hand-authored specs the
 renderer is checked against closed-form maths, not SymPy. The full Verifier is Phase 3.
 
 ---
@@ -197,29 +200,29 @@ Recall-only cards would measure memorisation and tell us nothing about the thesi
 
 | ID | Requirement | Acceptance criterion |
 |---|---|---|
-| MUST-1 | `AnimationSpec` v0.1 Zod schema, `.strict()` throughout | Bounded numerics, enums not free strings, capped array lengths and total duration. A fuzz suite of malformed specs is rejected, never rendered. |
-| MUST-2 | Deterministic SVG renderer | Same spec ⇒ same frames. No `eval`, no `new Function`, no `dangerouslySetInnerHTML`. |
-| MUST-3 | Three hand-authored fixtures A1–A3 | All validate against MUST-1 and render without warnings. |
-| MUST-4 | `parameterSlider` + `stepScrubber` | Dragging a slider updates the render within one frame. |
-| MUST-5 | `predictThenReveal` gate | Prediction is captured before reveal is reachable. |
-| MUST-6 | Private paste-in flow | Source text never leaves the browser, never enters git, never appears in an export. |
-| MUST-7 | Deterministic geometric sanity check | For A1/A3, drawn vectors are asserted against closed-form results in tests. **An animation is never the sole authority on the maths it shows.** |
-| MUST-8 | 20 cards + scheduler + review UI | Ratings persist across reload; due set recomputes correctly. |
-| MUST-9 | Source-free evaluation export | Contains timings, interactions, ratings, predictions. Contains no book text. |
-| MUST-10 | Concept path, 5–8 nodes | Rendered, ordered, navigable. |
-| MUST-11 | WCAG 2.1 AA on the review loop | Keyboard-operable, visible focus, non-colour-only state. Animation respects `prefers-reduced-motion`. |
-| MUST-12 | Typecheck, lint, tests, production build all clean | CI-green equivalent locally. |
-| MUST-13 | **Animations-off mode** (Arm B) | The full read → cards → review loop runs with the animation layer disabled. Content, card count, card types, and scheduling are identical to Arm A; the **only** difference is the absence of animations. Toggle is per-concept-path and persists in the evaluation export. |
+| MFD-001 | `AnimationSpec` v0.1 Zod schema, `.strict()` throughout | Bounded numerics, enums not free strings, capped array lengths and total duration. A fuzz suite of malformed specs is rejected, never rendered. |
+| MFD-002 | Deterministic SVG renderer | Same spec ⇒ same frames. No `eval`, no `new Function`, no `dangerouslySetInnerHTML`. |
+| MFD-003 | Three hand-authored fixtures A1–A3 | All validate against MFD-001 and render without warnings. |
+| MFD-004 | `parameterSlider` + `stepScrubber` | Dragging a slider updates the render within one frame. |
+| MFD-005 | `predictThenReveal` gate | Prediction is captured before reveal is reachable. |
+| MFD-006 | Private paste-in flow | Source text never leaves the browser, never enters git, never appears in an export. |
+| MFD-007 | Deterministic geometric sanity check | For A1/A3, drawn vectors are asserted against closed-form results in tests. **An animation is never the sole authority on the maths it shows.** |
+| MFD-008 | 20 cards + scheduler + review UI | Ratings persist across reload; due set recomputes correctly. |
+| MFD-009 | Source-free evaluation export | Contains timings, interactions, ratings, predictions. Contains no book text. |
+| MFD-010 | Concept path, 5–8 nodes | Rendered, ordered, navigable. |
+| MFD-011 | WCAG 2.1 AA on the review loop | Keyboard-operable, visible focus, non-colour-only state. Animation respects `prefers-reduced-motion`. |
+| MFD-012 | Typecheck, lint, tests, production build all clean | CI-green equivalent locally. |
+| MFD-013 | **Animations-off mode** (Arm B) | The full read → cards → review loop runs with the animation layer disabled. Content, card count, card types, and scheduling are identical to Arm A; the **only** difference is the absence of animations. Toggle is per-concept-path and persists in the evaluation export. |
 
-| MUST-14 | **Evaluation telemetry** | Per-arm wall-clock timing (session start/end) and per-concept interaction counts (slider drags, scrub events), captured automatically, persisted to IndexedDB, and included in the MUST-9 export. Never self-reported. |
+| MFD-014 | **Evaluation telemetry** | Per-arm wall-clock timing (session start/end) and per-concept interaction counts (slider drags, scrub events), captured automatically, persisted to IndexedDB, and included in the MFD-009 export. Never self-reported. |
 
-MUST-13 exists solely to make the Phase 2 gate runnable (§8.6 E1). Arm B is *the same
+MFD-013 exists solely to make the Phase 2 gate runnable (§8.6 E1). Arm B is *the same
 app minus one variable*, not "read the section offline" — otherwise the comparison
 measures the app, not the animation, and the gate answers a question nobody asked.
 
-MUST-14 (§8.6 E2–E3) is what separates rows 1 and 2 of the decision rule. Without it the
+MFD-014 (§8.6 E2–E3) is what separates rows 1 and 2 of the decision rule. Without it the
 gate can report *whether* recall improved but not *why*, collapsing "interactivity works"
-and "the animations worked as static pictures" into one unusable result. Unlike MUST-13
+and "the animations worked as static pictures" into one unusable result. Unlike MFD-013
 it **cannot be retrofitted** — the data exists only while the learning sessions are
 running, so missing it costs a full re-run of the seven days.
 
@@ -230,7 +233,7 @@ running, so missing it costs a full re-run of the seven days.
   Phase 2 gate** (OQ-8, Option A). §2.5 is Arm B; animating it would destroy the control.
   Revisit on day 8.
 
-*(Usage telemetry was here. Promoted to MUST-14 on 2026-07-31 — see OQ-7.)*
+*(Usage telemetry was here. Promoted to MFD-014 on 2026-07-31 — see OQ-7.)*
 
 ### COULD
 
@@ -264,15 +267,15 @@ Phase 1, after Phase 0 completes. Roughly three weeks at 10–15 h/week.
 
 | Step | Deliverable | Gate |
 |---|---|---|
-| 1.1 | `packages/spec` — Zod schema + semantic validator + fuzz suite | MUST-1 |
-| 1.2 | A1 fixture, hand-authored | MUST-3 |
-| 1.3 | `packages/renderer` — SVG, deterministic 2×2 maths | MUST-2, MUST-7 |
-| 1.4 | Slider + scrubber + predict-then-reveal | MUST-4, MUST-5 |
-| 1.5 | A2, A3 fixtures — **the DSL generalisation test** | MUST-3 |
-| 1.6 | Next.js app shell, private paste flow, IndexedDB | MUST-6 |
-| 1.7 | Concept path + 20 cards + scheduler + review UI + **animations-off mode** | MUST-8, MUST-10, MUST-13 |
-| 1.8 | Telemetry + source-free export | MUST-9, MUST-14 |
-| 1.9 | A11y pass, perf trace, full verification | MUST-11, MUST-12 |
+| 1.1 | `packages/spec` — Zod schema + semantic validator + fuzz suite | MFD-001 |
+| 1.2 | A1 fixture, hand-authored | MFD-003 |
+| 1.3 | `packages/renderer` — SVG, deterministic 2×2 maths | MFD-002, MFD-007 |
+| 1.4 | Slider + scrubber + predict-then-reveal | MFD-004, MFD-005 |
+| 1.5 | A2, A3 fixtures — **the DSL generalisation test** | MFD-003 |
+| 1.6 | Next.js app shell, private paste flow, IndexedDB | MFD-006 |
+| 1.7 | Concept path + 20 cards + scheduler + review UI + **animations-off mode** | MFD-008, MFD-010, MFD-013 |
+| 1.8 | Telemetry + source-free export | MFD-009, MFD-014 |
+| 1.9 | A11y pass, perf trace, full verification | MFD-011, MFD-012 |
 
 **Step 1.5 is the real checkpoint.** If A2 and A3 require schema changes, the DSL was
 overfitted to A1 and will not survive an LLM. Budget for one schema revision there; if
@@ -458,12 +461,12 @@ Derived requirements. Without these the protocol cannot execute at all.
 
 | | Requirement | Serves |
 |---|---|---|
-| **E1** | An **animations-off mode** — the full card and review loop with the animation layer disabled. Arm B is not "read the book offline"; it is the same app minus one variable. → **MUST-13** | P8, P10 |
-| **E2** | Per-arm wall-clock timing, persisted → **MUST-14** | P9 |
-| **E3** | Slider-drag and scrub counts, per concept, persisted and exported → **MUST-14** | P11, measure 3 |
-| **E4** | Source-free export containing all three measures | P17, MUST-9 |
+| **E1** | An **animations-off mode** — the full card and review loop with the animation layer disabled. Arm B is not "read the book offline"; it is the same app minus one variable. → **MFD-013** | P8, P10 |
+| **E2** | Per-arm wall-clock timing, persisted → **MFD-014** | P9 |
+| **E3** | Slider-drag and scrub counts, per concept, persisted and exported → **MFD-014** | P11, measure 3 |
+| **E4** | Source-free export containing all three measures | P17, MFD-009 |
 
-> `[RESOLVED 2026-07-31 — owner]` **E1 is now MUST-13** in §6. The Phase 2 gate is
+> `[RESOLVED 2026-07-31 — owner]` **E1 is now MFD-013** in §6. The Phase 2 gate is
 > unrunnable without it, and retrofitting it after v1 ships would mean building the
 > control arm under time pressure, at exactly the moment when cutting corners is most
 > tempting and least visible.
@@ -472,7 +475,7 @@ Derived requirements. Without these the protocol cannot execute at all.
 
 ### 8.7 Unresolved: E2 and E3 sit in SHOULD, but the gate needs them
 
-Promoting E1 to MUST-13 exposes an inconsistency rather than removing one.
+Promoting E1 to MFD-013 exposes an inconsistency rather than removing one.
 
 E2 (per-arm timing) and E3 (slider and scrub counts) are currently carried by a single
 SHOULD bullet in §6. But §8.2 measure 3 is what decides **row 2 of the decision rule** —
@@ -484,9 +487,9 @@ The same argument that made E1 a MUST applies to E2 and E3 unchanged: the gate c
 run without them, and they cannot be retrofitted after the learning sessions have
 happened, because the data they capture only exists while the sessions are running.
 
-`[RESOLVED 2026-07-31 — owner]` **Applied. E2 and E3 are now MUST-14** — per-arm
+`[RESOLVED 2026-07-31 — owner]` **Applied. E2 and E3 are now MFD-014** — per-arm
 wall-clock timing plus per-concept interaction counts, persisted and included in the
-MUST-9 export. §6 SHOULD no longer carries telemetry.
+MFD-009 export. §6 SHOULD no longer carries telemetry.
 
 > `[OPEN — OQ-3]` The owner has not yet stated whether they would honour a "stop"
 > outcome. If the honest answer is "I would keep building regardless," this section is
@@ -511,23 +514,45 @@ it is the one that will be easiest to explain away.
 
 ---
 
-## 10. Anticipated amendments from Sessions 1–2
+## 10. Amendments from Sessions 1–2 — resolved 2026-07-31
 
-This document is DRAFT. Expected changes:
+Each anticipated amendment, and what actually happened.
 
-- **From `01-research/01-problem.md`** — if the maths-specific evidence is worse than C2
-  suggests, §8 gains a second delayed-recall checkpoint.
-- **From `01-research/05-legal.md`** — may tighten §5 step 1 beyond "local only."
-- **From `01-research/04-animation-approaches.md`** — if the stress-test of spec-driven
-  rendering fails, §5's three animations are re-derived. `SESSION-LOG.md` records this
-  decision as made, so the bar for reopening it is high, but it is not zero.
-- **From `02-prd.md`** — `MUST-*` IDs here are renumbered to `MFD-###`.
+| Anticipated | Outcome |
+|---|---|
+| `01-problem.md` may force a second recall checkpoint | **No change.** The maths-specific evidence matched C2. One checkpoint stands. |
+| `05-legal.md` may tighten §5 step 1 beyond "local only" | **No change — and the position improved.** India's Section 52(1)(a) private-use exception makes local-only the strongest available configuration, not a minimum. |
+| `04-animation-approaches.md` may re-derive the three animations | **No change.** Spec-driven confirmed under stress-test; the expressiveness ceiling is now a tracked cost. |
+| `02-prd.md` renumbers the IDs | **Applied.** `MUST-1..14` → `MFD-001..014`, canonical in `docs/02-prd.md` §4. |
+
+### One amendment that was not anticipated
+
+`01-research/01-problem.md` found that multimedia meta-analyses report **consistent**
+effects for static diagrams and **less consistent** effects for animation and simulation,
+concentrated in transfer rather than factual outcomes.
+
+Two consequences, both already reflected in §8:
+
+- The Phase 2 instrument's **6 transfer items per section (P3)** are the measure that
+  matters. Free recall is secondary. This was already the composition; it is now the
+  *justified* composition.
+- **Coherence/seductive-details effects are negative (g = −0.37 to −0.41).** Decoration
+  measurably harms learning. This becomes a hard authoring constraint on A1–A3: every
+  element carries pedagogical load or is cut. "It resembles 3Blue1Brown" is not a reason.
+
+### Retired premise
+
+The founding claim "I learn best from animation, not prose" is a learning-styles claim and
+has been **withdrawn as a justification** (`01-problem.md`). It is replaced by a
+material-based argument: linear algebra's referents are spatial and dynamic, so a diagram
+encodes them isomorphically where prose encodes them symbolically. Nothing in this document
+depends on the retired version.
 
 ---
 
 ## 11. Definition of done — v1
 
-- [ ] All fourteen `MUST-*` acceptance criteria met
+- [ ] All fourteen `MFD-###` v1 acceptance criteria met (MFD-001 … MFD-014)
 - [ ] Typecheck, lint, tests, production build clean
 - [ ] Production dependency audit clean
 - [ ] The full journey in §5, steps 1–8, completes in a real browser
